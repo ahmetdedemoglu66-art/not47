@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Rıfkı Pro v19 - Nihai Sürüm</title>
+    <title>Rıfkı Pro v21 - Tam Taşıma</title>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
     <style>
@@ -15,76 +15,72 @@
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             z-index: 3000; color: white;
         }
-        #splashScreen h1 { font-family: 'Caveat', cursive; font-size: 120px; color: #00ff88; margin: 0; text-shadow: 0 0 30px rgba(0,255,136,0.6); }
-        .start-btn { padding: 20px 60px; font-size: 28px; border-radius: 50px; border: none; background: #ff4444; color: white; cursor: pointer; margin-top: 40px; font-weight: bold; }
+        #splashScreen h1 { font-family: 'Caveat', cursive; font-size: 80px; color: #00ff88; margin: 0; }
+        .start-btn { padding: 15px 40px; font-size: 22px; border-radius: 50px; border: none; background: #ff4444; color: white; cursor: pointer; margin-top: 20px; font-weight: bold; }
 
         /* TOOLBAR */
         .toolbar {
-            position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
-            background: #333; padding: 10px 20px; display: flex; gap: 10px; 
+            position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+            background: #333; padding: 8px 15px; display: flex; gap: 8px; 
             border-radius: 50px; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-width: 95%; overflow-x: auto;
         }
-        button { cursor: pointer; padding: 10px 18px; border-radius: 20px; border: none; font-weight: bold; background: #eee; }
+        button { cursor: pointer; padding: 8px 12px; border-radius: 20px; border: none; font-weight: bold; background: #eee; white-space: nowrap; font-size: 14px; }
         button.active { background: #ff4444 !important; color: white !important; }
         
-        /* SİMGELER MENÜSÜ */
-        .dropdown { position: relative; display: inline-block; }
         #symbolMenu {
-            display: none; position: absolute; top: 55px; left: 0;
-            background-color: #444; min-width: 80px; border-radius: 12px; padding: 10px; z-index: 101;
+            display: none; position: absolute; top: 50px; left: 0;
+            background-color: #444; min-width: 60px; border-radius: 12px; padding: 8px; z-index: 101;
         }
-        #symbolMenu button { width: 100%; margin-bottom: 5px; background: #555; color: white; font-size: 22px; }
+        #symbolMenu button { width: 100%; margin-bottom: 5px; background: #555; color: white; font-size: 20px; }
 
-        canvas { display: block; background: white; touch-action: none; cursor: crosshair; }
+        canvas { display: block; background: white; touch-action: none; }
 
         /* SEÇİM KUTUSU */
         #selectionBox {
-            position: absolute; border: 2px dashed #2196F3; background: rgba(33, 150, 243, 0.05);
-            display: none; z-index: 50; border-radius: 8px; cursor: move;
+            position: absolute; border: 2px dashed #2196F3; background: rgba(33, 150, 243, 0.1);
+            display: none; z-index: 50; border-radius: 8px; cursor: move; touch-action: none;
         }
         .box-toolbar {
             position: absolute; top: -45px; right: 0; display: flex; gap: 5px;
             background: #2196F3; padding: 5px; border-radius: 10px;
         }
-        .box-toolbar button { padding: 5px 12px; font-size: 14px; border: none; border-radius: 5px; cursor: pointer; background: white; }
 
-        /* SAĞ ALT PANEL - TÜMÜYLE GERİ GELDİ */
+        /* SAĞ ALT PANEL */
         .memory-panel {
-            position: fixed; bottom: 20px; right: 20px;
-            background: rgba(0, 0, 0, 0.95); color: white;
-            padding: 15px; border-radius: 15px; min-width: 260px;
+            position: fixed; bottom: 10px; right: 10px;
+            background: rgba(0, 0, 0, 0.9); color: white;
+            padding: 12px; border-radius: 15px; min-width: 200px;
             display: none; border: 2px solid #444; z-index: 100;
         }
-        .memory-list { font-size: 34px; font-family: monospace; color: #00ff88; margin: 10px 0; min-height: 45px; }
-        .undo-btn { background: #ff9800; color: white; width: 100%; border-radius: 10px; padding: 10px; font-weight: bold; border: none; cursor: pointer; }
-
+        .memory-list { font-size: 28px; font-family: monospace; color: #00ff88; margin: 5px 0; }
+        
         #ghostSymbol {
             position: fixed; pointer-events: none; display: none;
-            font-family: 'Caveat', cursive; font-size: 90px; color: black; z-index: 1000; font-weight: bold;
+            font-family: 'Caveat', cursive; font-size: 70px; color: black; z-index: 1000; font-weight: bold;
         }
     </style>
 </head>
 <body>
 
     <div id="splashScreen">
-        <h1>RIFKI</h1>
-        <p>Eksiksiz & Kusursuz Deneyim v19</p>
+        <h1>RIFKI PRO</h1>
+        <p>Tam Taşıma v21</p>
         <button class="start-btn" onclick="startApp()">BAŞLA</button>
     </div>
 
     <div id="ghostSymbol">=</div>
     <div id="selectionBox">
         <div class="box-toolbar">
-            <button onclick="analyzeSelection()" style="color: #00ff88;">=</button>
-            <button onclick="closeBox()" style="color: #ff4444;">X</button>
+            <button onclick="analyzeSelection()" style="background:white; color:#00ff88; border-radius:5px; border:none; padding:5px 10px;">=</button>
+            <button onclick="closeBox()" style="background:white; color:#ff4444; border-radius:5px; border:none; padding:5px 10px;">X</button>
         </div>
     </div>
 
     <div class="toolbar">
-        <button id="penBtn" class="active" onclick="setTool('pen')">✏️ Kalem</button>
-        <button id="selectBtn" onclick="setTool('select')">🔍 Seç & Taşı</button>
-        
-        <div class="dropdown">
+        <button id="penBtn" class="active" onclick="setTool('pen')">✏️</button>
+        <button id="selectBtn" onclick="setTool('select')">🔍 Seç</button>
+        <div style="position:relative; display:inline-block;">
             <button id="symTabBtn" style="background: #2196F3; color: white;" onclick="toggleSymbolMenu()">➕ Simgeler</button>
             <div id="symbolMenu">
                 <button onclick="pickSymbol('=')">=</button>
@@ -93,17 +89,15 @@
                 <button onclick="pickSymbol('*')">×</button>
             </div>
         </div>
-
-        <button id="eraserBtn" onclick="setTool('eraser')">🧽 Silgi</button>
-        <button onclick="clearCanvas()">🗑️ Temizle</button>
-        <button id="mathBtn" onclick="toggleMath()">🪄 Matematik: KAPALI</button>
+        <button id="eraserBtn" onclick="setTool('eraser')">🧽</button>
+        <button onclick="clearCanvas()">🗑️</button>
+        <button id="mathBtn" onclick="toggleMath()">🪄 Matematik</button>
     </div>
 
     <div id="memoryPanel" class="memory-panel">
-        <div style="font-size: 11px; color: #aaa;">DİJİTAL HAFIZA</div>
         <div id="memoryList" class="memory-list">...</div>
-        <div id="status" style="font-size: 12px; color: #fbc02d; margin-bottom: 8px;">Hazır.</div>
-        <button class="undo-btn" onclick="undoLast()">⬅️ Geri Al</button>
+        <div id="status" style="font-size: 11px; color: #fbc02d;">Hazır.</div>
+        <button style="background:#ff9800; color:white; width:100%; border:none; border-radius:8px; padding:5px; margin-top:5px;" onclick="undoLast()">Geri Al</button>
     </div>
 
     <canvas id="canvas"></canvas>
@@ -118,42 +112,48 @@
     const symbolMenu = document.getElementById('symbolMenu');
 
     let drawing = false, currentTool = 'pen', mathMode = false;
-    let fullEquation = "", startX, startY;
-    let grabbedData = null;
-    let minX, minY, maxX, maxY;
+    let fullEquation = "", startX, startY, grabbedData = null;
+    let minX, minY, maxX, maxY, selectedSymbol = null;
 
     function resetCoords() { minX = Infinity; minY = Infinity; maxX = -Infinity; maxY = -Infinity; }
     resetCoords();
 
     function startApp() { document.getElementById('splashScreen').style.display = 'none'; resize(); }
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; ctx.lineWidth = 10; ctx.lineCap = 'round'; }
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; ctx.lineWidth = 8; ctx.lineCap = 'round'; }
     window.addEventListener('resize', resize);
 
     function setTool(tool) {
         currentTool = tool;
         document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
         document.getElementById(tool + 'Btn').classList.add('active');
-        selectedSymbol = null; ghost.style.display = "none";
         if(tool !== 'select') closeBox();
+        cancelSymbolPlacement(); // Diğer araçlara geçince simge taşımayı iptal et
     }
 
     function toggleMath() {
         mathMode = !mathMode;
-        document.getElementById('mathBtn').innerText = `🪄 Matematik: ${mathMode ? 'AÇIK' : 'KAPALI'}`;
         document.getElementById('mathBtn').classList.toggle('active', mathMode);
         document.getElementById('memoryPanel').style.display = mathMode ? "block" : "none";
     }
 
     function toggleSymbolMenu() { symbolMenu.style.display = (symbolMenu.style.display === "block") ? "none" : "block"; }
 
+    // --- SİMGE TAŞIMA (Mıknatıslı) ---
     function pickSymbol(sym) {
-        if(!mathMode) return;
+        if(!mathMode) { alert("Önce Matematik Modunu açın!"); return; }
         selectedSymbol = sym;
         ghost.innerText = sym === '*' ? '×' : sym;
         ghost.style.display = "block";
         symbolMenu.style.display = "none";
+        statusDiv.innerText = "Simgeryi yerleştir...";
     }
 
+    function cancelSymbolPlacement() {
+        selectedSymbol = null;
+        ghost.style.display = "none";
+    }
+
+    // Fareyi/parmağı takip eden hayalet simge
     window.addEventListener('mousemove', (e) => {
         if(selectedSymbol) {
             ghost.style.left = e.clientX + "px";
@@ -166,66 +166,16 @@
             placeSymbol(e.clientX, e.clientY);
             return;
         }
-        drawing = true;
-        startX = e.clientX; startY = e.clientY;
         if(currentTool === 'select') {
+            startX = e.clientX; startY = e.clientY;
             sBox.style.display = 'block';
             sBox.style.left = startX + 'px'; sBox.style.top = startY + 'px';
             sBox.style.width = '0px'; sBox.style.height = '0px';
-        } else {
-            ctx.beginPath(); ctx.moveTo(startX, startY);
         }
-    });
-
-    canvas.addEventListener('mousemove', (e) => {
-        if (!drawing) return;
-        if(currentTool === 'select') {
-            let w = e.clientX - startX; let h = e.clientY - startY;
-            sBox.style.width = Math.abs(w) + 'px'; sBox.style.height = Math.abs(h) + 'px';
-            sBox.style.left = (w > 0 ? startX : e.clientX) + 'px';
-            sBox.style.top = (h > 0 ? startY : e.clientY) + 'px';
-        } else {
-            minX = Math.min(minX, e.clientX); minY = Math.min(minY, e.clientY);
-            maxX = Math.max(maxX, e.clientX); maxY = Math.max(maxY, e.clientY);
-            ctx.globalCompositeOperation = (currentTool === 'eraser') ? 'destination-out' : 'source-over';
-            ctx.strokeStyle = '#000'; ctx.lineTo(e.clientX, e.clientY); ctx.stroke();
+        drawing = true;
+        if(currentTool !== 'select') {
+            ctx.beginPath(); ctx.moveTo(e.clientX, e.clientY);
         }
-    });
-
-    canvas.addEventListener('mouseup', () => {
-        drawing = false;
-        if(currentTool === 'select') {
-            const rect = sBox.getBoundingClientRect();
-            if(rect.width > 5 && rect.height > 5) {
-                grabbedData = ctx.getImageData(rect.left, rect.top, rect.width, rect.height);
-            }
-        } else if (mathMode && currentTool === 'pen') {
-            clearTimeout(window.mathTimer);
-            window.mathTimer = setTimeout(analyzeCurrentClip, 1000);
-        }
-    });
-
-    // TAŞIMA İŞLEMİ
-    sBox.addEventListener('mousedown', (e) => {
-        if(e.target.tagName === 'BUTTON') return;
-        let startMoveX = e.clientX; let startMoveY = e.clientY;
-        const rect = sBox.getBoundingClientRect();
-        ctx.clearRect(rect.left, rect.top, rect.width, rect.height);
-
-        function move(ev) {
-            let dx = ev.clientX - startMoveX; let dy = ev.clientY - startMoveY;
-            sBox.style.left = (rect.left + dx) + 'px';
-            sBox.style.top = (rect.top + dy) + 'px';
-        }
-
-        function stop() {
-            window.removeEventListener('mousemove', move);
-            const newRect = sBox.getBoundingClientRect();
-            if(grabbedData) ctx.putImageData(grabbedData, newRect.left, newRect.top);
-        }
-        window.addEventListener('mousemove', move);
-        window.addEventListener('mouseup', stop, {once:true});
-        e.stopPropagation();
     });
 
     function placeSymbol(x, y) {
@@ -233,15 +183,110 @@
         ctx.font = "bold 80px 'Caveat'";
         ctx.fillStyle = "black";
         ctx.fillText(selectedSymbol === '*' ? '×' : selectedSymbol, x, y);
-        if(selectedSymbol === '=') calculateFinal(x, y);
-        else { fullEquation += selectedSymbol; memoryDisplay.innerText = fullEquation; }
-        selectedSymbol = null; ghost.style.display = "none";
+        
+        if(selectedSymbol === '=') {
+            setTimeout(() => calculateFinal(x, y), 300);
+        } else {
+            fullEquation += selectedSymbol;
+            memoryDisplay.innerText = fullEquation;
+        }
+        cancelSymbolPlacement();
     }
+
+    // --- DOKUNMATİK & KUTU TAŞIMA (App Inventor) ---
+    function handleStart(e) {
+        if(selectedSymbol) {
+            // Mobilde dokunmatik yerleştirme
+            let t = e.touches[0];
+            placeSymbol(t.clientX, t.clientY);
+            return;
+        }
+        let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        drawing = true;
+        startX = clientX; startY = clientY;
+        if(currentTool === 'select') {
+            sBox.style.display = 'block';
+            sBox.style.left = startX + 'px'; sBox.style.top = startY + 'px';
+            sBox.style.width = '0px'; sBox.style.height = '0px';
+        } else {
+            ctx.beginPath(); ctx.moveTo(startX, startY);
+        }
+        if(e.type === 'touchstart') e.preventDefault();
+    }
+
+    function handleMove(e) {
+        if(selectedSymbol) {
+            // Mobilde hayalet simge takibi
+            let t = e.touches[0];
+            ghost.style.left = t.clientX + "px";
+            ghost.style.top = (t.clientY - 60) + "px";
+            return;
+        }
+        if (!drawing) return;
+        let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+        if(currentTool === 'select') {
+            let w = clientX - startX; let h = clientY - startY;
+            sBox.style.width = Math.abs(w) + 'px'; sBox.style.height = Math.abs(h) + 'px';
+            sBox.style.left = (w > 0 ? startX : clientX) + 'px';
+            sBox.style.top = (h > 0 ? startY : clientY) + 'px';
+        } else {
+            minX = Math.min(minX, clientX); minY = Math.min(minY, clientY);
+            maxX = Math.max(maxX, clientX); maxY = Math.max(clientY, clientY);
+            ctx.globalCompositeOperation = (currentTool === 'eraser') ? 'destination-out' : 'source-over';
+            ctx.strokeStyle = '#000'; ctx.lineTo(clientX, clientY); ctx.stroke();
+        }
+        if(e.type === 'touchmove') e.preventDefault();
+    }
+
+    function handleEnd() {
+        drawing = false;
+        if(currentTool === 'select') {
+            const rect = sBox.getBoundingClientRect();
+            if(rect.width > 5) grabbedData = ctx.getImageData(rect.left, rect.top, rect.width, rect.height);
+        } else if (mathMode && currentTool === 'pen') {
+            clearTimeout(window.mathTimer);
+            window.mathTimer = setTimeout(analyzeCurrentClip, 1000);
+        }
+    }
+
+    canvas.addEventListener('mousedown', handleStart);
+    canvas.addEventListener('mousemove', handleMove);
+    window.addEventListener('mouseup', handleEnd);
+    
+    canvas.addEventListener('touchstart', handleStart, {passive: false});
+    canvas.addEventListener('touchmove', handleMove, {passive: false});
+    canvas.addEventListener('touchend', handleEnd);
+
+    // KUTU TAŞIMA (Mobilde Sürükleme)
+    sBox.addEventListener('touchstart', (e) => {
+        if(e.target.tagName === 'BUTTON') return;
+        let t = e.touches[0];
+        let startMoveX = t.clientX; let startMoveY = t.clientY;
+        const rect = sBox.getBoundingClientRect();
+        ctx.clearRect(rect.left, rect.top, rect.width, rect.height);
+
+        function move(ev) {
+            let mt = ev.touches[0];
+            sBox.style.left = (rect.left + (mt.clientX - startMoveX)) + 'px';
+            sBox.style.top = (rect.top + (mt.clientY - startMoveY)) + 'px';
+            ev.preventDefault();
+        }
+        function stop() {
+            window.removeEventListener('touchmove', move);
+            const newRect = sBox.getBoundingClientRect();
+            if(grabbedData) ctx.putImageData(grabbedData, newRect.left, newRect.top);
+        }
+        window.addEventListener('touchmove', move, {passive: false});
+        window.addEventListener('touchend', stop, {once:true});
+        e.stopPropagation();
+    }, {passive: false});
 
     async function analyzeCurrentClip() {
         if (minX === Infinity) return;
-        statusDiv.innerText = "🔍 Okunuyor...";
-        const pad = 30;
+        const pad = 20;
         const tempCanvas = document.createElement('canvas');
         tempCanvas.width = (maxX - minX) + pad*2; tempCanvas.height = (maxY - minY) + pad*2;
         const tCtx = tempCanvas.getContext('2d');
@@ -249,14 +294,14 @@
         tCtx.drawImage(canvas, minX-pad, minY-pad, tempCanvas.width, tempCanvas.height, 0,0, tempCanvas.width, tempCanvas.height);
         try {
             const res = await Tesseract.recognize(tempCanvas.toDataURL(), 'eng');
-            let text = res.data.text.replace(/[^0-9+\-*/]/g, '').trim();
-            if(text) { fullEquation += text; memoryDisplay.innerText = fullEquation; statusDiv.innerText = "✅ " + text; }
+            let text = res.data.text.replace(/[^0-9+\-*/=]/g, '').trim();
+            if(text) { fullEquation += text; memoryDisplay.innerText = fullEquation; }
         } catch(e) {}
         resetCoords();
     }
 
     async function analyzeSelection() {
-        statusDiv.innerText = "🔍 Seçim...";
+        statusDiv.innerText = "🔍...";
         const rect = sBox.getBoundingClientRect();
         const tempCanvas = document.createElement('canvas');
         tempCanvas.width = rect.width; tempCanvas.height = rect.height;
@@ -265,34 +310,25 @@
         tCtx.drawImage(canvas, rect.left, rect.top, rect.width, rect.height, 0,0, rect.width, rect.height);
         try {
             const res = await Tesseract.recognize(tempCanvas.toDataURL(), 'eng');
-            let text = res.data.text.replace(/[^0-9+\-*/]/g, '').trim();
+            let text = res.data.text.replace(/[^0-9+\-*/=]/g, '').trim();
             if(text) {
                 let r = eval(text.replace(/x/g, '*'));
-                ctx.font = "bold 130px 'Caveat'";
-                ctx.fillStyle = "black";
-                ctx.fillText(r, rect.right + 30, rect.bottom);
-                statusDiv.innerText = "✨ Hesaplandı!";
+                ctx.font = "bold 100px 'Caveat'";
+                ctx.fillText(r, rect.right + 20, rect.bottom);
             }
-        } catch(e) { statusDiv.innerText = "⚠️ Hata"; }
+        } catch(e) {}
     }
 
     function calculateFinal(x, y) {
         try {
-            if(!fullEquation) return;
             let res = eval(fullEquation.replace(/x/g, '*'));
-            ctx.font = "bold 130px 'Caveat'";
-            ctx.fillStyle = "black";
-            ctx.fillText(res, x + 90, y + 30);
+            ctx.font = "bold 100px 'Caveat'";
+            ctx.fillText(res, x + 60, y + 20);
             fullEquation = ""; memoryDisplay.innerText = "...";
-            statusDiv.innerText = "✨ Sonuç Yazıldı!";
         } catch(e) {}
     }
 
-    function undoLast() {
-        fullEquation = fullEquation.slice(0, -1);
-        memoryDisplay.innerText = fullEquation || "...";
-    }
-
+    function undoLast() { fullEquation = fullEquation.slice(0, -1); memoryDisplay.innerText = fullEquation || "..."; }
     function closeBox() { sBox.style.display = 'none'; grabbedData = null; }
     function clearCanvas() { ctx.clearRect(0,0,canvas.width, canvas.height); fullEquation = ""; memoryDisplay.innerText = "..."; closeBox(); }
 </script>
